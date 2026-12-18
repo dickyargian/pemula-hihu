@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masterplan Presentation Template · Anti-Slop Executive Edition</title>
+  
+  <!-- Font Triad: Space Grotesk (Display), Plus Jakarta Sans (Prose), JetBrains Mono (Data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ANTI-SLOP EXECUTIVE DESIGN SYSTEM TOKENS
+       ========================================================================== */
+    :root {
+      /* Surface & Canvas (Old Money Warm Alabaster) */
+      --bg-stage: #e3ded5;
+      --bg-canvas: #f3efe8;
+      --card-bg: #ffffff;
+      --card-tint: rgba(243, 239, 232, 0.65);
+      
+      /* Ink & Typography Tokens */
+      --text-white: #0e1c4f;    /* Primary Headline / Deep Navy Ink */
+      --text-silver: #334155;   /* Secondary Body / Slate Editorial */
+      --text-muted: #64748b;    /* Metadata, Kickers, Rail Watermarks */
+      
+      /* Accent Tokens */
+      --accent-cyan: #0070ba;   /* Brand Blue / Key Highlights */
+      --accent-blue: #0e1c4f;   /* Classic Executive Navy */
+      --accent-amber: #c5832b;  /* Warm Brass / Attention Gold */
+      --accent-emerald: #0d8253;/* Positive KPI / Security Green */
+      --accent-crimson: #a82323;/* Alert / Critical Risk */
+      
+      /* Hairline Boundaries */
+      --border-hairline: rgba(14, 28, 79, 0.08);
+      --border-subtle: rgba(14, 28, 79, 0.15);
+      --card-shadow: 0 10px 28px rgba(14, 28, 79, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-stage);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-silver);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 16:9 Presentation Stage */
+    #deck-stage {
+      width: 1920px;
+      height: 1080px;
+      position: relative;
+      box-shadow: 0 30px 90px rgba(14, 28, 79, 0.12), 0 10px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-canvas);
+    }
+
+    /* Slide Canvas */
+    .slide-canvas {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      padding: 3rem 4.5rem;
+      background-color: var(--bg-canvas);
+      background-image: 
+        radial-gradient(circle at 10% 12%, rgba(250, 236, 195, 0.4) 0%, transparent 45%),
+        radial-gradient(circle at 90% 88%, rgba(220, 212, 198, 0.3) 0%, transparent 45%);
+      background-size: 100% 100%;
+      opacity: 0;
+      transform: scale(0.995);
+      transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide-canvas.active {
+      display: flex;
+      opacity: 1;
+      transform: scale(1);
+      z-index: 5;
+    }
+
+    /* Header & Footer Rails */
+    .slide-header-rail {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .kicker-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .meta-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .slide-footer-rail {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-hairline);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Headlines */
+    .headline-wrap {
+      margin-bottom: 1.5rem;
+    }
+
+    .slide-headline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      color: var(--text-white);
+      line-height: 1.15;
+      margin-bottom: 0.45rem;
+    }
+
+    .slide-subnarrative {
+      font-size: 1.02rem;
+      color: var(--text-silver);
+      line-height: 1.55;
+      max-width: 88%;
+    }
+
+    /* Slide Content Viewport (Strict Vertical Centration) */
+    .slide-content {
+      flex: 1;
+      display: flex;
+      gap: 2.5rem;
+      overflow: hidden;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    /* Layout Grids */
+    .split-55-45 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+    }
+
+    .triptych-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      width: 100%;
+    }
+
+    /* Clean Card Architecture */
+    .editorial-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-frame {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 12px 32px rgba(14, 28, 79, 0.07);
+      background-color: #ffffff;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Deck Controls Overlay */
+    #deck-controls {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(14, 28, 79, 0.88);
+      backdrop-filter: blur(12px);
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      z-index: 9999;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .deck-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+
+    .deck-btn:hover { background: rgba(255, 255, 255, 0.15); }
+    #counter-display {
+      font-family: 'JetBrains Mono', monospace;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Print Overrides */
+    @media print {
+      body { background: transparent !important; }
+      #deck-controls, #overview-modal { display: none !important; }
+      #deck-stage { width: 100vw !important; height: 100vh !important; box-shadow: none !important; }
+      .slide-canvas { page-break-after: always; display: flex !important; opacity: 1 !important; transform: none !important; position: relative !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="deck-stage">
+
+    <!-- SLIDE 1: COVER -->
+    <div class="slide-canvas active" id="slide-1">
+      <!-- Institutional Crest (Top-Right) -->
+      <div style="position: absolute; top: 2.75rem; right: 4.5rem; z-index: 10;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 700; color: var(--accent-cyan); letter-spacing: 0.05em;">INSTITUTION LOGO</span>
+      </div>
+
+      <div class="slide-content split-55-45" style="width: 100%; align-items: center; flex: 1;">
+        <div class="headline-wrap" style="margin-bottom: 0;">
+          <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.15rem;">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 0.76rem; font-weight: 700; color: var(--accent-cyan); letter-spacing: 0.08em; text-transform: uppercase;">Executive Case Study</span>
+          </div>
+          <h1 class="slide-headline" style="font-size: 3.1rem; line-height: 1.1; margin-bottom: 0.6rem;">Title of Presentation</h1>
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 600; color: var(--accent-cyan); margin-bottom: 1.5rem;">Subtitle or Masterplan Theme</div>
+          <p class="slide-subnarrative" style="margin-bottom: 1.75rem;">
+            Ringkasan eksekutif atau latar belakang utama yang mengawali narasi presentasi secara komprehensif dan berwibawa.
+          </p>
+          <div style="border-left: 3px solid var(--accent-cyan); padding-left: 1.4rem; margin-bottom: 2rem;">
+            <p style="font-size: 1.02rem; font-style: italic; color: var(--text-white); line-height: 1.65;">
+              "Kutipan kunci atau tesis strategis yang menegaskan signifikansi materi presentasi."
+            </p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <div>
+              <div style="font-size: 1.05rem; font-weight: 700; color: var(--text-white);">Presenter Name</div>
+              <div style="font-size: 0.82rem; color: var(--accent-cyan); font-family: 'JetBrains Mono', monospace;">NRP 1234567890</div>
+            </div>
+          </div>
+        </div>
+        <div class="media-frame" style="height: 520px; width: 100%;">
+          <!-- Contextual Hero Photograph -->
+          <div style="width: 100%; height: 100%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);">HERO IMAGE (1920x1080)</div>
+        </div>
+      </div>
+      <div class="slide-footer-rail">
+        <div>Presentation Watermark Title</div>
+        <div>SLIDE 01 / 03</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: CONTENT TRIPTYCH -->
+    <div class="slide-canvas" id="slide-2">
+      <div class="slide-header-rail">
+        <div class="kicker-tag">Bagian 1 · Kerangka Kerja Strategis</div>
+        <div class="meta-tag">Mata Kuliah atau Konteks Organisasi</div>
+      </div>
+      <div class="headline-wrap">
+        <h2 class="slide-headline">Judul Utama Slide Konten</h2>
+        <p class="slide-subnarrative">Penjelasan narasi pengantar yang memberikan orientasi singkat sebelum mengupas poin-poin pilar di bawahnya.</p>
+      </div>
+      <div class="slide-content">
+        <div class="triptych-grid">
+          <div class="editorial-card">
+            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; color: var(--text-white); margin-bottom: 0.5rem;">Pilar 1 — Strategi Manajemen</h3>
+            <p style="font-size: 0.95rem; line-height: 1.6;">Penerapan tata kelola preventif dan kontrak vendor berbasis standar keandalan tinggi.</p>
+          </div>
+          <div class="editorial-card">
+            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; color: var(--text-white); margin-bottom: 0.5rem;">Pilar 2 — Budaya Organisasi</h3>
+            <p style="font-size: 0.95rem; line-height: 1.6;">Aturan teknisi siaga di lokasi dan pelatihan sertifikasi operasional berkala.</p>
+          </div>
+          <div class="editorial-card">
+            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; color: var(--text-white); margin-bottom: 0.5rem;">Pilar 3 — Sistem Teknologi</h3>
+            <p style="font-size: 0.95rem; line-height: 1.6;">Otomasi alur persetujuan izin kerja dan telemetri pemantauan perangkat real-time.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-rail">
+        <div>Presentation Watermark Title</div>
+        <div>SLIDE 02 / 03</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: EXECUTIVE CLOSING -->
+    <div class="slide-canvas" id="slide-3">
+      <div class="slide-header-rail">
+        <div class="kicker-tag">Penutup · Kesimpulan Strategis</div>
+        <div class="meta-tag">Mata Kuliah atau Konteks Organisasi</div>
+      </div>
+      <div class="slide-content split-55-45" style="width: 100%;">
+        <div>
+          <h2 class="slide-headline" style="font-size: 2.8rem; margin-bottom: 1rem;">Terima Kasih</h2>
+          <div style="border-left: 3px solid var(--accent-cyan); padding-left: 1.4rem; margin-bottom: 1.5rem;">
+            <p style="font-size: 1.05rem; font-style: italic; color: var(--text-white); line-height: 1.65;">
+              "Sintesis penutup yang merangkum keseluruhan pelajaran berharga dan arah ke depan."
+            </p>
+          </div>
+          <p class="slide-subnarrative">Kesimpulan akhir yang menegaskan pentingnya kolaborasi sosio-teknis secara menyeluruh.</p>
+        </div>
+        <div class="editorial-card" style="padding: 2rem;">
+          <div style="font-size: 1.15rem; font-weight: 700; color: var(--text-white); margin-bottom: 0.25rem;">Presenter Name</div>
+          <div style="font-size: 0.85rem; color: var(--accent-cyan); font-family: 'JetBrains Mono', monospace; margin-bottom: 1.5rem;">NRP 1234567890</div>
+          <div style="background: var(--card-tint); border: 1px solid var(--border-hairline); border-radius: 6px; padding: 1rem; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted);">
+            PARTNER & REFERENCE LOGOS
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-rail">
+        <div>Presentation Watermark Title</div>
+        <div>SLIDE 03 / 03</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Deck Floating Controls -->
+  <div id="deck-controls">
+    <button class="deck-btn" id="prev-btn">&larr; Prev</button>
+    <div id="counter-display">1 / 3</div>
+    <button class="deck-btn" id="next-btn">Next &rarr;</button>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide-canvas');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const counterDisplay = document.getElementById('counter-display');
+
+    function goToSlide(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= totalSlides) idx = totalSlides - 1;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      currentSlide = idx;
+      counterDisplay.textContent = `${currentSlide + 1} / ${totalSlides}`;
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') goToSlide(currentSlide + 1);
+      if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+    });
+  </script>
+</body>
+</html>
