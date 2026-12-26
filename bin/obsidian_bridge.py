@@ -318,6 +318,8 @@ def main():
         print("  read <relative_or_abs_path>    Read note content")
         print("  append <note_path> <content>   Append text to a note")
         print("  log [--by <author>] <summary>  Record daily AI activity log")
+        print("  daily <summary>                Alias for 'log'")
+        print("  status [vault_path]            Show vault path, folders, and note counts")
         print("  audit-graph [vault_path]       Check knowledge graph wikilink integrity")
         sys.exit(0)
 
@@ -369,7 +371,7 @@ def main():
         append_to_note(path, content=content)
         print(f"[SUCCESS] Content appended to {path}")
 
-    elif cmd == "log":
+    elif cmd in ("log", "daily"):
         author = "Antigravity Lead Agent"
         rest = sys.argv[2:]
         summary_parts = []
@@ -387,6 +389,20 @@ def main():
         summary = " ".join(summary_parts) if summary_parts else "Activity recorded."
         log_path = log_session(DEFAULT_VAULT_PATH, summary=summary, author=author)
         print(f"[SUCCESS] Session logged to: {log_path}")
+
+    elif cmd == "status":
+        v_path = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(DEFAULT_VAULT_PATH)
+        if not v_path.exists():
+            print(f"[WARN] Vault not found at: {v_path}. Run 'obsidian-bridge init' first.")
+            sys.exit(1)
+        md_files = [p for p in v_path.rglob("*.md") if not any(part.startswith(".") for part in p.parts)]
+        print(f"Obsidian Vault : {v_path}")
+        print(f"Status         : READY")
+        print(f"Total Notes    : {len(md_files)}")
+        for cat in CATEGORIES:
+            cat_dir = v_path / cat
+            count = len(list(cat_dir.rglob("*.md"))) if cat_dir.exists() else 0
+            print(f"  - {cat:<18}: {count} note(s)")
 
     elif cmd == "audit-graph":
         v_path = sys.argv[2] if len(sys.argv) > 2 else DEFAULT_VAULT_PATH

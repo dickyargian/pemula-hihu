@@ -1,26 +1,31 @@
-﻿# Obsidian Second Brain & Knowledge Graph Protocol
+﻿# Obsidian Second Brain & Auto-Learning Protocol
 
-## 1. Vault Location & Standard Hierarchy
-The persistent shared knowledge base between the user and AI agent is located at:
+## 1. Lokasi Vault & Struktur PARA
+Basis pengetahuan bersama (Second Brain) antara user dan AI Agent berada di:
 `%USERPROFILE%\ObsidianVault`
 
-The vault enforces the **PARA + LLM Wiki** structure:
-- `00-Index/Home.md`: Master Map of Content (MOC) and system dashboard.
-- `01-Projects/`: Project specifications, PRDs, roadmaps, and active feature trackers.
-- `02-Deep-Research/`: Academic research syntheses, arXiv/OpenAlex summaries, and literature matrices.
-- `03-Architecture/`: System designs, API specs, database models, and ADRs (Architecture Decision Records).
-- `04-AI-Learnings/`: Reusable patterns, bug remediation playbooks, and negative constraints.
-- `05-Daily-Logs/`: Automated chronological session logs (`YYYY-MM-DD.md`).
+Struktur folder **PARA + LLM Wiki**:
+- `00-Index/Home.md`: Peta utama (Map of Content) dan navigasi vault.
+- `01-Projects/`: Catatan tugas kuliah, tesis, proyek aktif, dan roadmap.
+- `02-Deep-Research/`: Sintesis literatur, ringkasan paper (arXiv/OpenAlex), dan hasil riset mendalam.
+- `03-Architecture/`: Desain sistem, arsitektur kode, dan ADR.
+- `04-AI-Learnings/`: Preferensi user, pola solusi bug, template berhasil, dan pembelajaran penting agar agent makin pintar.
+- `05-Daily-Logs/`: Log aktivitas harian otomatis (`YYYY-MM-DD.md`) dan arsip chat otomatis (`05-Daily-Logs/chats/`).
 
 ---
 
-## 2. Autonomous Knowledge Synchronization Mandate
-1. **Context Retrieval**:
-   - Before designing major features or investigating unfamiliar domains, query the vault for existing user notes or past solutions using:
-     `obsidian-bridge search "<keywords>"`
-2. **Persistent Milestone Logging**:
-   - Upon completing any multi-step task, architectural refactor, or deep research, record a structured note or append to the daily activity log:
-     `obsidian-bridge log "<task completion summary>"`
-3. **Graph Density & Bidirectional Linking**:
-   - When creating or updating notes, always interconnect related concepts using Obsidian wikilinks: `[[Category/Note-Title]]` or `[[Note-Title]]`.
-   - Maintain a zero-broken-link standard verified by `obsidian-bridge audit-graph`.
+## 2. Siklus Belajar Otomatis (Agar Agent Makin Lama Makin Pintar)
+1. **Ingat Konteks Lama Sebelum Menjawab (Recall)**:
+   - Sebelum memulai proyek, riset, atau tugas lanjutan, cari catatan terdahulu di vault:
+     `obsidian-bridge search "<kata kunci>"`
+   - Manfaatkan preferensi user, gaya penulisan, dan keputusan sebelumnya yang tersimpan di `04-AI-Learnings/` atau `01-Projects/`.
+2. **Simpan Otomatis Tanpa Token (`obsidian-autosync`)**:
+   - Skrip Python `obsidian_autosync.py` berjalan otomatis setiap 5 menit di background lewat Windows Task Scheduler (`AntigravityObsidianAutoSync`) menggunakan `pythonw.exe` (senyap, 0 token AI).
+   - Setiap percakapan Antigravity otomatis dirapikan menjadi catatan Markdown di `05-Daily-Logs/chats/` dan ditautkan ke `05-Daily-Logs/YYYY-MM-DD.md` (dengan redaksi otomatis untuk API key/token sensitif).
+3. **Catat Pembelajaran & Milestone Penting (`obsidian-bridge`)**:
+   - Setiap kali menyelesaikan tugas penting, riset besar, atau menemukan preferensi/solusi baru yang berguna di masa depan, simpan secara proaktif:
+     - Log harian: `obsidian-bridge log "<ringkasan singkat pencapaian>"`
+     - Catatan terstruktur: `obsidian-bridge new 04-AI-Learnings "<Judul Pembelajaran>" "<Isi ringkas>"`
+4. **Jaga Koneksi Knowledge Graph**:
+   - Hubungkan catatan terkait dengan wikilink `[[Nama-Catatan]]`.
+   - Cek kesehatan link secara berkala dengan `obsidian-bridge audit-graph`.

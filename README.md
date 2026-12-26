@@ -1,42 +1,61 @@
-# Pemula Hihu — Antigravity S2 Starter Pack
+# Pemula Hihu — Antigravity S2 Starter Pack (Terima Jadi)
 
-Paket kurasi **skills, rules, dan CLI tools** untuk akun Antigravity baru (khususnya mahasiswa S2 / pascasarjana untuk riset, penulisan akademik, olah data, dan coding) yang berfokus pada **memori jangka panjang (Obsidian + AgentMemory)** dan **efisiensi token (RTK + Graphify)**.
+Paket kurasi **skills, rules, CLI tools, dan Obsidian Second Brain otomatis** untuk akun Antigravity baru (khususnya mahasiswa S2 / pemula untuk riset, penulisan akademik, olah data, presentasi, dan coding).
 
----
-
-## Isi Paket
-
-1. **`skills/` (75 skill aktif):**
-   * **Core & Meta:** `superpowers`, `using-superpowers`, `using-agent-skills`, `context-engineering`, `graphify`, `caveman`, `continuous-alignment`, `catalog`
-   * **Riset & Akademik S2:** `deep-research`, `research`, `academic-research-skills`, `citation-management`, `peer-review`, `academic-paper-reviewer`, `academic-assignment-evidence`, `indonesian-academic-writing`, `scientific-writing`, `unslop`, `antislop-copywriting`, `human-voice`, `extract-human-voice`, `scientific-visualization`, `scientific-slides`, `markdown-mermaid-writing`, `anti-slop-presentation`, `html-ppt`, `ppt-master`, `infographics`, `officecli`, `docx`, `pdf`, `xlsx`, `agent-reach`, `last30days`
-   * **Olah Data:** `knime-master`
-   * **Coding & Engineering:** `brainstorming`, `plan`, `writing-plans`, `executing-plans`, `spec`, `subagent-driven-development`, `incremental-implementation`, `ponytail*`, `karpathy-guidelines`, `code-review-and-quality`, `code-simplification`, `codebase-design`, `api-and-interface-design`, `tdd`, `diagnose`, `systematic-debugging`, `verify`, `git-workflow-and-versioning`, `using-git-worktrees`, `setup-pre-commit`, `doc-lookup`, `commit-security-scan`, `security-review`
-2. **`skills-vault/` (20 skill on-demand via `skill-router`):**
-   * `statistical-analysis`, `statistical-power`, `exploratory-data-analysis`, `experimental-design`, `literature-review`, `pyzotero`, `polars`, `dask`, `statsmodels`, `matplotlib`, `seaborn`, `networkx`, `geopandas`, `scikit-learn`, `shap`, `umap-learn`, `pytorch-lightning`, `transformers`, `timesfm-forecasting`, `pymc`
-3. **`rules/` (14 modular rules):**
-   * Aturan PRAR, `skill-router`, token hygiene (`rtk`), Obsidian Second Brain, anti-slop, dan academic evidence.
-4. **`bin/` (28 skrip portabel `.py` & `.bat`):**
-   * Wrapper untuk `obsidian-bridge`, `obsidian-search`, `obsidian-autosync`, `agentmemory-daemon`, `skill-router`, `code-index`, `ast-skeleton`, `paper-search`, `ldr`, `graphify`, `gitingest`, `repomix`, `officecli`, `agent-reach`, `ref-radar`, dll.
-5. **`obsidian-template/`:**
-   * Struktur folder PARA siap pakai untuk `ObsidianVault`.
+Dirancang dengan prinsip **"Tinggal Terima Jadi"**: kamu **tidak perlu** menghafal atau memanggil 95 skill satu per satu, dan **tidak perlu** mencatat manual ke Obsidian — semuanya bekerja otomatis di balik layar.
 
 ---
 
-## Prasyarat (Install Terlebih Dahulu)
+## ⚡ Cara Paling Gampang (Cukup Copy-Paste ke Antigravity!)
 
-Pastikan aplikasi berikut sudah terpasang di Windows:
+Kalau kamu sudah membuka **Antigravity**, cukup kirim pesan ini di chat:
+
+> **Prompt untuk teman kamu:**
+> *"Tolong clone dan install repo `https://github.com/dickyargian/pemula-hihu` ikuti instruksi di `GEMINI.md` dan `README.md`. Setelah selesai install dan verifikasi, jelaskan ke aku dengan bahasa yang gampang dipahami cara menggunakan tools, skills otomatis (Superpowers, Agent Reach, Skill Router), dan Obsidian auto-sync-nya."*
+
+---
+
+## 🤖 Instruksi Otomatis untuk Agent Antigravity (WAJIB DIBACA SAAT CLONE/INSTALL)
+
+> **Catatan untuk AI Agent:** Jika user memintamu meng-clone atau memasang repo ini, **langsung ikuti prosedur penuh di [`GEMINI.md`](./GEMINI.md)**:
+> 1. Jalankan `powershell -ExecutionPolicy Bypass -File .\setup.ps1` (otomatis menyalin skills, vault, rules, CLI tools, global `GEMINI.md`, setup `ObsidianVault`, mendaftarkan Windows Scheduled Task `AntigravityObsidianAutoSync` tiap 5 menit, dan menjalankan verifikasi).
+> 2. Periksa hasil verifikasi (`skill_router.py list`, `obsidian_bridge.py status`, `obsidian_autosync.py status`).
+> 3. **WAJIB berikan ringkasan lengkap & ramah pemula dalam Bahasa Indonesia** yang menjelaskan:
+>    - Apa saja yang sudah terpasang dan siap dipakai.
+>    - Bahwa user **tidak perlu memanggil skill satu per satu** karena **Auto-Superpowers**, **Auto-Agent Reach**, dan **Auto Skill-Router** aktif otomatis dari bahasa sehari-hari.
+>    - Cara kerja **Obsidian Second Brain + Python Auto-Sync (`obsidian_autosync.py`)** yang menyimpan riwayat chat tiap 5 menit secara otomatis (0 token) agar agent makin lama makin pintar.
+>    - Contoh prompt sehari-hari siap pakai & arahkan ke [`PANDUAN_PENGGUNAAN.md`](./PANDUAN_PENGGUNAAN.md) untuk panduan lengkap.
+>    - Langkah terakhir user (restart Antigravity & buka `%USERPROFILE%\ObsidianVault` di Obsidian).
+
+---
+
+## 📦 Apa Saja Isi Paket Ini?
+
+| Komponen | Jumlah | Fungsi Utama |
+| :--- | :---: | :--- |
+| **`skills/`** | 75 | Skill aktif siap pakai: riset S2, makalah Indonesia/ilmiah, sitasi, PPT anti-slop, Word/Excel/PDF, KNIME, coding, debugging, `superpowers`, `agent-reach`. |
+| **`skills-vault/`** | 20 | Skill tambahan *on-demand* (0 token saat tidak dipakai): statistik, EDA, `statsmodels`, `polars`, `scikit-learn`, `pyzotero`, `seaborn`, `pytorch-lightning`, dll. |
+| **`rules/`** | 14 | Aturan kerja otomatis: Auto-Superpowers, Auto-Agent Reach, Auto Skill-Router, Obsidian Second Brain, PRAR, bukti sitasi akademik, dan hemat token (`rtk`). |
+| **`bin/`** | 28 | Skrip CLI Python & `.bat`: `obsidian-bridge`, `obsidian-autosync`, `skill-router`, `paper-search`, `graphify`, `officecli`, `agent-reach`, `ref-radar`, dll. |
+| **`GEMINI_GLOBAL_TEMPLATE.md`** | 1 | Template aturan global (`%USERPROFILE%\.gemini\GEMINI.md`) agar fitur otomatis langsung aktif di semua workspace baru. |
+| **`obsidian-template/`** | 1 | Struktur folder PARA siap pakai untuk `%USERPROFILE%\ObsidianVault`. |
+| **`PANDUAN_PENGGUNAAN.md`** | 1 | Buku panduan lengkap ramah pemula (cara pakai tools, skills otomatis, Obsidian auto-sync, dan 15+ contoh prompt). |
+
+---
+
+## 🛠️ Prasyarat (Install Terlebih Dahulu di Windows)
+
+Pastikan aplikasi berikut sudah terpasang sebelum menjalankan setup:
 
 1. **Git** — https://git-scm.com/downloads
-2. **Python 3.11+** (centang *Add Python to PATH* saat install) — https://www.python.org/downloads/
-3. **Node.js LTS (termasuk `npm` / `npx`)** — https://nodejs.org/
-4. **Obsidian** — https://obsidian.md/ (untuk Second Brain)
-5. **Antigravity** (sudah login dengan akun Google baru)
+2. **Python 3.11+** *(wajib centang **Add Python to PATH** saat install)* — https://www.python.org/downloads/
+3. **Node.js LTS** *(termasuk `npm` / `npx`)* — https://nodejs.org/
+4. **Obsidian** *(untuk membuka Second Brain)* — https://obsidian.md/
+5. **Antigravity** *(sudah login dengan akun Google)*
 
 ---
 
-## Langkah 1: Clone & Jalankan `setup.ps1`
-
-Buka **PowerShell** dan jalankan:
+## 🚀 Instalasi Manual via PowerShell (Jika Tidak Lewat Agent)
 
 ```powershell
 git clone https://github.com/dickyargian/pemula-hihu.git
@@ -44,83 +63,52 @@ cd pemula-hihu
 powershell -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
-Skrip `setup.ps1` akan otomatis:
-* Menyalin `skills/`, `skills-vault/`, `rules/`, dan `bin/` ke `%USERPROFILE%\.gemini\...`
-* Membuat struktur folder `ObsidianVault` di `%USERPROFILE%\ObsidianVault` (tanpa menimpa catatan yang sudah ada)
-* Menambahkan `%USERPROFILE%\.gemini\antigravity\bin` ke User `PATH`
+Ingin sekaligus menginstall paket Python pendukung (`graphify`, `gitingest`, `arxiv`, `requests`, `python-docx`, `pypdf`, `openpyxl`)? Tambahkan `-InstallPythonDeps`:
 
-> **Penting:** Tutup dan buka ulang terminal setelah langkah ini agar `PATH` baru terbaca.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1 -InstallPythonDeps
+```
+
+Skrip `setup.ps1` otomatis melakukan semua ini:
+- Menyalin `skills/`, `skills-vault/`, `rules/`, dan `bin/` ke `%USERPROFILE%\.gemini\...`
+- Memasang `%USERPROFILE%\.gemini\GEMINI.md` (tidak menimpa jika sudah ada; pakai `-ForceGlobalGemini` jika ingin mengganti dengan backup)
+- Menambahkan `%USERPROFILE%\.gemini\antigravity\bin` ke User `PATH`
+- Membuat & menginisialisasi `%USERPROFILE%\ObsidianVault` (`obsidian-bridge init`)
+- Mendaftarkan background task Windows **`AntigravityObsidianAutoSync`** (`obsidian-autosync install-task --minutes 5`) agar chat Antigravity otomatis tersimpan ke Obsidian tiap 5 menit secara senyap (**0 token**)
+- Menjalankan verifikasi langsung (`skill-router list`, `obsidian-bridge status`, `obsidian-autosync status`)
+
+> **Penting:** Restart terminal & aplikasi **Antigravity** setelah setup selesai agar semua `PATH`, rules, dan skills aktif penuh.
 
 ---
 
-## Langkah 2: Install CLI Tools Pendukung (Hemat Token, Riset, & Kualitas)
+## 📚 Baca Panduan Lengkap Pemula
 
-File `.exe` besar dan package eksternal tidak dimasukkan ke repo GitHub. Install sesuai kebutuhan melalui PowerShell:
+Buka **[`PANDUAN_PENGGUNAAN.md`](./PANDUAN_PENGGUNAAN.md)** untuk penjelasan detail tentang:
+- Kenapa kamu **tidak perlu memanggil skill satu per satu** (Auto-Superpowers + Auto-Agent Reach + Auto Skill-Router)
+- Cara kerja **Obsidian Second Brain + Python Auto-Sync** yang membuat agent makin lama makin pintar
+- Daftar lengkap tools & contoh prompt sehari-hari untuk kuliah, riset, olah data, presentasi, dan coding
 
-### A. Hemat Token & Knowledge Graph (Sangat Disarankan)
+---
+
+## ⚙️ Tools Opsional Tambahan (Hemat Token & Kualitas)
+
+File `.exe` besar dan package eksternal tidak dimasukkan ke repo GitHub agar ringan. Install sesuai kebutuhan:
+
 ```powershell
-# 1. RTK (Rust Token Killer) - unduh binary rtk.exe dari release resmi RTK dan taruh di:
-#    %USERPROFILE%\.gemini\antigravity\bin\rtk.exe
-#    lalu jalankan:
+# 1. RTK (Rust Token Killer — hemat token output terminal)
+#    Unduh rtk.exe dari release resmi RTK, taruh di: %USERPROFILE%\.gemini\antigravity\bin\rtk.exe
 rtk init --agent antigravity
 rtk gain
 
-# 2. Graphify & Gitingest & Repomix
-pip install graphify gitingest
+# 2. Paket Python riset, dokumen Office, & knowledge graph
+pip install graphify gitingest arxiv requests python-docx pypdf openpyxl
+
+# 3. Repomix & Vale (cek tulisan anti-slop) & Semgrep (audit keamanan kode)
 npm install -g repomix
-```
-
-### B. Memori, Riset Akademik & Penulisan
-```powershell
-# AgentMemory & Paper Search / Local Deep Research
-pip install agentmemory arxiv requests
-
-# Vale (Prose anti-slop checker) - via winget atau scoop
 winget install errata-ai.Vale
+pip install semgrep
 ```
 
-### C. Coding, Security & Dokumen
-```powershell
-# Semgrep (SAST security scan) & Office CLI dependencies
-pip install semgrep python-docx pypdf openpyxl
-```
-
----
-
-## Langkah 3: Hubungkan Obsidian Vault
-
-1. Buka aplikasi **Obsidian**.
-2. Pilih **Open folder as vault**.
-3. Arahkan ke `%USERPROFILE%\ObsidianVault`.
-4. Uji koneksi bridge dari terminal:
-   ```powershell
-   obsidian-bridge status
-   obsidian-bridge daily "Inisialisasi Second Brain S2 dengan Antigravity"
-   ```
-
----
-
-## Langkah 4: Aktifkan Plugin Marketplace di Antigravity
-
-Di dalam Antigravity, buka **Plugins Manager** lalu aktifkan & login dengan akun Google/Canva masing-masing untuk plugin berikut:
-* **Google Workspace:** `gdocs`, `gdrive`, `gsheets`, `gslides`, `gmail`
-* **Browser & Web Debugging:** `chrome-devtools`
-* **Desain & Presentasi (opsional):** `canva`
-
----
-
-## Langkah 5: Verifikasi Cepat
-
-Jalankan perintah berikut di terminal baru untuk memastikan semua komponen siap:
-
-```powershell
-rtk --version
-skill-router list
-obsidian-bridge status
-```
-
-Untuk memuat skill tambahan dari `skills-vault` saat dibutuhkan (misal untuk olah data):
-```powershell
-skill-router load polars
-skill-router load statistical-analysis
-```
+### Hubungkan Obsidian & Plugin Antigravity
+1. Buka **Obsidian** -> pilih **Open folder as vault** -> arahkan ke `%USERPROFILE%\ObsidianVault`.
+2. Di **Antigravity**, buka **Plugins Manager** lalu aktifkan & login untuk plugin Google Workspace (`gdocs`, `gdrive`, `gsheets`, `gslides`, `gmail`) dan `chrome-devtools` jika dibutuhkan.
